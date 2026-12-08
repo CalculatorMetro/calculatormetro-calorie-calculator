@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calorie Calculator — Calculator Metro</title>
+<meta name="description" content="Free calorie calculator by Calculator Metro. Estimate your daily calorie needs.">
+<style>body{font-family:Arial,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#222}h1{color:#0b5ed7}label{display:block;margin:12px 0 4px}input,select{padding:8px;width:100%;box-sizing:border-box}button{margin-top:16px;padding:10px 18px;background:#0b5ed7;color:#fff;border:0;cursor:pointer}#result{margin-top:20px;font-size:1.2em;font-weight:bold}</style>
+</head>
+<body>
+<h1>Calorie Calculator</h1>
+<p>Estimate your daily calorie needs. Free online calculators for math, finance, health and everyday life at <a href="https://calculatormetro.com">Calculator Metro</a>.</p>
+<label for="age">Age (years)</label>
+<input id="age" type="number" value="30">
+<label for="sex">Sex</label>
+<select id="sex"><option value="male">Male</option><option value="female">Female</option></select>
+<label for="weight">Weight (kg)</label>
+<input id="weight" type="number" value="70">
+<label for="height">Height (cm)</label>
+<input id="height" type="number" value="175">
+<label for="activity">Activity level</label>
+<select id="activity"><option value="1.2">Sedentary (1.2)</option><option value="1.375">Lightly active (1.375)</option><option value="1.55" selected>Moderately active (1.55)</option><option value="1.725">Very active (1.725)</option></select>
+<button onclick="calc()">Calculate daily calories</button>
+<p id="result"></p>
+<script>
+function calc(){var age=parseFloat(document.getElementById('age').value)||30;var w=parseFloat(document.getElementById('weight').value)||70;var h=parseFloat(document.getElementById('height').value)||175;var a=parseFloat(document.getElementById('activity').value)||1.55;var bmr=document.getElementById('sex').value==='male'?(10*w+6.25*h-5*age+5):(10*w+6.25*h-5*age-161);document.getElementById('result').textContent='Your estimated daily calories: '+Math.round(bmr*a)+' kcal per day.';}
+calc();
+</script>
+<p>Visit <a href="https://calculatormetro.com">Calculator Metro</a> for more free calculators.</p>
+</body>
+</html>
